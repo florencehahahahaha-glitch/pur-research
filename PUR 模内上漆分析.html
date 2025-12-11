@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免喷漆一体化技术市场调研概览</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Marked for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #F5F5F4; /* Warm Neutral 100 */
+            color: #44403C; /* Warm Neutral 700 */
+        }
+
+        /* Chart Container Styling - Mandatory Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%; /* Adapts to grid column */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar for dashboard feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E7E5E4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A8A29E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #78716C;
+        }
+
+        /* Card Hover Effects */
+        .interactive-card {
+            transition: all 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #D6D3D1;
+        }
+
+        /* Navigation Active State */
+        .nav-btn.active {
+            background-color: #E7E5E4; /* Warm Gray 200 */
+            color: #1C1917; /* Warm Gray 900 */
+            border-bottom: 3px solid #0EA5E9; /* Sky 500 */
+            font-weight: 700;
+        }
+
+        /* Timeline Connector */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 15px;
+            width: 2px;
+            background: #D6D3D1;
+            z-index: 0;
+        }
+
+        /* AI Feature Styles */
+        .ai-float-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .ai-float-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .ai-modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .markdown-body ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .markdown-body p {
+            margin-bottom: 0.75rem;
+        }
+        .markdown-body strong {
+            color: #0369a1; /* Sky 700 */
+        }
+        
+        /* Shimmer loading effect */
+        .shimmer {
+            background: #f6f7f8;
+            background-image: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+            background-repeat: no-repeat;
+            background-size: 800px 104px; 
+            display: inline-block;
+            position: relative; 
+            animation-duration: 1s;
+            animation-fill-mode: forwards; 
+            animation-iteration-count: infinite;
+            animation-name: placeholderShimmer;
+            animation-timing-function: linear;
+        }
+        @keyframes placeholderShimmer {
+            0% { background-position: -468px 0; }
+            100% { background-position: 468px 0; }
+        }
+    </style>
+    <!-- Chosen Palette: Warm Corporate Neutrals (Stone/Warm Gray base) with Sky Blue (#0EA5E9) for Tech, Emerald Green (#10B981) for Eco, and Amber (#F59E0B) for Highlights. -->
+    <!-- Application Structure Plan: Dashboard layout. Top header for context. Main navigation bar to switch between logical 'Modules'. Plus AI Overlay. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-stone-200 shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl text-sky-600">❖</span>
+                <div>
+                    <h1 class="text-xl font-bold text-stone-800">免喷漆一体化技术 (PUR-IMC) 市场调研</h1>
+                    <p class="text-xs text-stone-500">基于 Tesla Cybercab 标杆分析与供应链可行性研究</p>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-medium">战略引进阶段</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-stone-50 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-8 overflow-x-auto">
+                <button onclick="switchTab('benchmark')" id="btn-benchmark" class="nav-btn active whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300">
+                    标杆案例 (Tesla)
+                </button>
+                <button onclick="switchTab('market')" id="btn-market" class="nav-btn whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300">
+                    市场与ROI分析
+                </button>
+                <button onclick="switchTab('competitors')" id="btn-competitors" class="nav-btn whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300">
+                    技术竞品对比
+                </button>
+                <button onclick="switchTab('ecosystem')" id="btn-ecosystem" class="nav-btn whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300">
+                    供应链体系
+                </button>
+                <button onclick="switchTab('roadmap')" id="btn-roadmap" class="nav-btn whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300">
+                    落地规划
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full pb-24">
+
+        <!-- VIEW 1: BENCHMARK (TESLA) -->
+        <section id="view-benchmark" class="space-y-6 animate-fade-in view-section">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">Tesla Cybercab 标杆分析</h2>
+                <p class="text-stone-600 mb-4">
+                    Tesla 在 Cybercab 及 Cybertruck 项目中通过“Unboxed Process”革新了外饰制造。核心在于取消传统涂装车间，采用模内上色/上漆 (IMC/MIC) 技术。本板块解析其专利 WO/2025/151308 的核心工艺逻辑与材料构成。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Tesla Process Visual -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100 interactive-card">
+                    <h3 class="text-lg font-semibold text-stone-700 mb-4">Unboxed Process 工艺图解</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center font-bold text-stone-600">1</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800">基材注塑 (Injection)</h4>
+                                <p class="text-sm text-stone-500">使用改性PC/ABS或PP，集成结构特征。模具表面达到镜面级抛光。</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center"><span class="text-xl text-stone-400">↓</span></div>
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center font-bold text-sky-600">2</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800">微发泡/转模 (Rotation)</h4>
+                                <p class="text-sm text-stone-500">通过滑桌或转盘技术，在模具内打开微小间隙 (Gap Creation)。</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center"><span class="text-xl text-stone-400">↓</span></div>
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center font-bold text-amber-600">3</div>
+                            <div>
+                                <h4 class="font-bold text-stone-800">PUR 反应注射 (Flooding)</h4>
+                                <p class="text-sm text-stone-500">注入双组分聚氨酯/聚脲涂层 (0.2-0.6mm)，实现自修复与高光效果。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Material Breakdown Chart -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-semibold text-stone-700 mb-4">免喷涂面板材料构成估算</h3>
+                    <div class="chart-container">
+                        <canvas id="teslaMaterialChart"></canvas>
+                    </div>
+                    <p class="text-xs text-stone-400 mt-2 text-center">数据来源: 专利分析与行业推测</p>
+                </div>
+            </div>
+
+            <!-- Key Findings Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-stone-50 p-4 rounded border border-stone-200">
+                    <div class="text-2xl mb-2">🌱</div>
+                    <h4 class="font-bold text-stone-700">环保优势</h4>
+                    <p class="text-sm text-stone-500">VOCs 排放趋近于零，无需烘烤工序。</p>
+                </div>
+                <div class="bg-stone-50 p-4 rounded border border-stone-200">
+                    <div class="text-2xl mb-2">💰</div>
+                    <h4 class="font-bold text-stone-700">成本优势</h4>
+                    <p class="text-sm text-stone-500">固定资产投资 (CapEx) 降低约 30-40%。</p>
+                </div>
+                <div class="bg-stone-50 p-4 rounded border border-stone-200">
+                    <div class="text-2xl mb-2">🛡️</div>
+                    <h4 class="font-bold text-stone-700">性能优势</h4>
+                    <p class="text-sm text-stone-500">涂层具备热修复功能，耐碎石冲击性能优异。</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 2: MARKET & ROI -->
+        <section id="view-market" class="space-y-6 hidden animate-fade-in view-section">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">市场规模与投资回报分析</h2>
+                <p class="text-stone-600 mb-4">
+                    全球免喷涂塑料市场正以 8.5% 的年均复合增长率 (CAGR) 快速扩张。本部分展示市场预测数据及该技术相对于传统涂装线的成本效益分析。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Market Growth Chart -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-semibold text-stone-700 mb-4">全球免喷涂市场规模预测 (2024-2030)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- ROI Comparison Chart -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-semibold text-stone-700 mb-4">单件成本构成对比: 传统 vs 免喷涂</h3>
+                    <div class="chart-container">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 bg-emerald-50 rounded text-sm text-emerald-800">
+                        <strong>分析结论：</strong> 虽然原料成本略有上升（PUR+改性基材），但能耗和人工成本大幅下降，综合单件成本可降低约 20%。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 3: COMPETITOR ANALYSIS -->
+        <section id="view-competitors" class="space-y-6 hidden animate-fade-in view-section">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">核心技术方案横向对比</h2>
+                <p class="text-stone-600 mb-4">
+                    针对 Engel (Clearmelt)、KraussMaffei (ColorForm) 和 Yizumi (ReactPro) 三大主流方案，从设备投入、技术成熟度、工艺难度等多维度进行对比分析。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Radar Chart -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-semibold text-stone-700 mb-4">综合能力雷达图</h3>
+                    <div class="chart-container">
+                        <canvas id="competitorRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detailed Comparison Cards -->
+                <div class="lg:col-span-2 grid grid-cols-1 gap-4">
+                    <!-- Engel -->
+                    <div class="border border-stone-200 rounded-lg p-4 hover:border-sky-300 interactive-card bg-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-lg font-bold text-stone-800">Engel Clearmelt (奥地利)</h4>
+                            <span class="px-2 py-1 bg-sky-100 text-sky-800 text-xs font-bold rounded">技术标杆</span>
+                        </div>
+                        <ul class="text-sm text-stone-600 space-y-1">
+                            <li><strong>设备方案：</strong> 滑桌技术 (Sliding Table) + 旋转模板。</li>
+                            <li><strong>优势：</strong> 自修复涂层技术成熟，与 BMW iX 合作量产经验丰富。</li>
+                            <li><strong>劣势：</strong> 设备造价极高，维护成本高。</li>
+                            <li><strong>适用：</strong> 高端豪华车型，复杂电子集成面板。</li>
+                        </ul>
+                    </div>
+
+                    <!-- KM -->
+                    <div class="border border-stone-200 rounded-lg p-4 hover:border-sky-300 interactive-card bg-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-lg font-bold text-stone-800">KM ColorForm (德国)</h4>
+                            <span class="px-2 py-1 bg-stone-100 text-stone-800 text-xs font-bold rounded">产能之王</span>
+                        </div>
+                        <ul class="text-sm text-stone-600 space-y-1">
+                            <li><strong>设备方案：</strong> SpinForm 旋转模板技术。</li>
+                            <li><strong>优势：</strong> 适合大批量生产，周期短。</li>
+                            <li><strong>劣势：</strong> 模具开发极其复杂，初期投入最大。</li>
+                            <li><strong>适用：</strong> 走量车型的大面积外饰件。</li>
+                        </ul>
+                    </div>
+
+                    <!-- Yizumi -->
+                    <div class="border border-stone-200 rounded-lg p-4 hover:border-emerald-300 interactive-card bg-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-lg font-bold text-stone-800">Yizumi ReactPro (中国)</h4>
+                            <span class="px-2 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded">性价比首选</span>
+                        </div>
+                        <ul class="text-sm text-stone-600 space-y-1">
+                            <li><strong>设备方案：</strong> 优化的转盘/转轴方案，深度绑定 Frimo/万华。</li>
+                            <li><strong>优势：</strong> 投资回报周期快，本地化服务响应快。</li>
+                            <li><strong>劣势：</strong> 极致高端表面的案例积累相对较少。</li>
+                            <li><strong>适用：</strong> 国内新能源车企的快速迭代项目。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 4: ECOSYSTEM -->
+        <section id="view-ecosystem" class="space-y-6 hidden animate-fade-in view-section">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">供应链体系概览</h2>
+                <p class="text-stone-600 mb-4">
+                    成功落地该技术不仅需要注塑机，更需要PUR反应设备、模具技术及特定的原料体系支持。以下是关键供应商名录。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Equipment Suppliers -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100 h-full">
+                    <div class="flex items-center gap-2 mb-4 pb-2 border-b border-stone-100">
+                        <span class="text-2xl">⚙️</span>
+                        <h3 class="text-lg font-bold text-stone-800">核心设备厂商</h3>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="p-3 bg-stone-50 rounded hover:bg-stone-100 cursor-default">
+                            <div class="font-bold text-stone-700">Cannon / Hennecke</div>
+                            <div class="text-xs text-stone-500">提供 PUR 计量泵与混合头技术（关键配套）。</div>
+                        </li>
+                        <li class="p-3 bg-stone-50 rounded hover:bg-stone-100 cursor-default">
+                            <div class="font-bold text-stone-700">Yizumi (伊之密)</div>
+                            <div class="text-xs text-stone-500">推荐作为国内试点首选设备商，ReactPro 方案。</div>
+                        </li>
+                        <li class="p-3 bg-stone-50 rounded hover:bg-stone-100 cursor-default">
+                            <div class="font-bold text-stone-700">Engel (恩格尔)</div>
+                            <div class="text-xs text-stone-500">适合建立高端标杆产线。</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Material Suppliers -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100 h-full">
+                    <div class="flex items-center gap-2 mb-4 pb-2 border-b border-stone-100">
+                        <span class="text-2xl">🧪</span>
+                        <h3 class="text-lg font-bold text-stone-800">原料与基材厂商</h3>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="p-3 bg-stone-50 rounded hover:bg-stone-100 cursor-default">
+                            <div class="font-bold text-stone-700">Wanhua Chemical (万华化学)</div>
+                            <div class="text-xs text-stone-500">提供国产化高性价比 PUR/PUA 涂层材料。</div>
+                        </li>
+                        <li class="p-3 bg-stone-50 rounded hover:bg-stone-100 cursor-default">
+                            <div class="font-bold text-stone-700">Covestro (科思创)</div>
+                            <div class="text-xs text-stone-500">Makrolon 系列 PC 基材，透光性与附着力最佳。</div>
+                        </li>
+                        <li class="p-3 bg-stone-50 rounded hover:bg-stone-100 cursor-default">
+                            <div class="font-bold text-stone-700">Kingfa (金发科技)</div>
+                            <div class="text-xs text-stone-500">改性 PP/ABS 基材，成本控制优势。</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 5: ROADMAP -->
+        <section id="view-roadmap" class="space-y-6 hidden animate-fade-in view-section">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">可行性分析与落地规划</h2>
+                <p class="text-stone-600 mb-4">
+                    基于目前我司作为中间牵头角色的定位，建议分四个阶段推进技术落地。
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-stone-100 relative timeline-line">
+                <div class="space-y-8 pl-8">
+                    <!-- Phase 1 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-6 h-6 rounded-full bg-stone-200 border-4 border-white shadow-sm flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-stone-500"></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-800">阶段一：调研与选型 (Q1-Q2)</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            完成对伊之密、万华等供应商的实地考察。确定“设备+材料”联合开发协议。
+                        </p>
+                        <span class="inline-block mt-2 px-2 py-1 bg-amber-100 text-amber-800 text-xs rounded">里程碑：签署NDA</span>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-6 h-6 rounded-full bg-stone-200 border-4 border-white shadow-sm flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-stone-500"></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-800">阶段二：样件试制 (Q3)</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            选择非外观关键件（如B柱饰板）进行试模。验证 PUR 与基材的结合力及涂层厚度均匀性。
+                        </p>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-6 h-6 rounded-full bg-stone-200 border-4 border-white shadow-sm flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-stone-500"></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-800">阶段三：小批量验证 (Q4)</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            通过主机厂 2000hr 光照老化测试及冷热冲击测试。
+                        </p>
+                    </div>
+
+                    <!-- Phase 4 -->
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-6 h-6 rounded-full bg-emerald-100 border-4 border-white shadow-sm flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                        </div>
+                        <h3 class="text-lg font-bold text-emerald-800">阶段四：量产导入 (Next Year)</h3>
+                        <p class="text-sm text-stone-600 mt-1">
+                            正式切入 Cybercab 类车型供应链，推广“零碳工厂”概念。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-50 border-t border-stone-200 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-stone-400 text-xs">
+            <p>调研报告来源：内部市场分析 / Tesla Patent Database / 供应商公开资料</p>
+            <p class="mt-2">Generated for Internal Market Research Review</p>
+        </div>
+    </footer>
+
+    <!-- AI Feature Components -->
+    <!-- Floating Action Button -->
+    <button onclick="toggleAIModal()" class="ai-float-btn bg-gradient-to-r from-sky-500 to-indigo-600 text-white rounded-full p-4 shadow-lg flex items-center gap-2 hover:shadow-xl group">
+        <span class="text-2xl">✨</span>
+        <span class="font-medium pr-1 hidden group-hover:block whitespace-nowrap">AI 助手</span>
+    </button>
+
+    <!-- AI Modal -->
+    <div id="aiModal" class="fixed inset-0 ai-modal-backdrop z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col max-h-[90vh] overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-stone-50 to-stone-100 p-4 border-b border-stone-200 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">✨</span>
+                    <div>
+                        <h3 class="font-bold text-stone-800">智能决策辅助</h3>
+                        <p class="text-xs text-stone-500">Powered by Gemini 2.5</p>
+                    </div>
+                </div>
+                <button onclick="toggleAIModal()" class="text-stone-400 hover:text-stone-600 p-2 text-xl">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="flex-grow overflow-y-auto p-6 bg-stone-50">
+                
+                <!-- Tab Controls -->
+                <div class="flex space-x-1 bg-stone-200 p-1 rounded-lg mb-6">
+                    <button onclick="switchAITab('insight')" id="ai-tab-insight" class="flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors bg-white text-sky-700 shadow-sm">
+                        📊 当前页面洞察
+                    </button>
+                    <button onclick="switchAITab('consult')" id="ai-tab-consult" class="flex-1 py-2 px-4 rounded-md text-sm font-medium text-stone-600 hover:text-stone-800 transition-colors">
+                        🤖 项目可行性评估
+                    </button>
+                </div>
+
+                <!-- Tab Content: Insight -->
+                <div id="ai-view-insight" class="space-y-4">
+                    <div class="bg-sky-50 p-4 rounded-lg border border-sky-100 text-sm text-sky-800 mb-4">
+                        <p><strong>AI 分析师：</strong> 我正在读取您当前查看的页面数据，并为您生成高层决策建议。</p>
+                    </div>
+                    
+                    <button onclick="generateInsight()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-medium py-3 px-4 rounded-lg shadow transition-colors flex justify-center items-center gap-2">
+                        <span>生成分析报告</span>
+                    </button>
+
+                    <div id="insight-result" class="hidden mt-4 bg-white p-5 rounded-lg border border-stone-200 shadow-sm">
+                        <!-- Result injected here -->
+                    </div>
+                </div>
+
+                <!-- Tab Content: Consult -->
+                <div id="ai-view-consult" class="hidden space-y-4">
+                    <p class="text-sm text-stone-600 mb-2">输入您的项目参数，获取定制化的工艺与供应商推荐方案。</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1">目标零件</label>
+                            <input type="text" id="consult-part" placeholder="例如：B柱饰板 / 格栅" class="w-full rounded border-stone-300 border p-2 text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1">年产量预估</label>
+                            <input type="text" id="consult-volume" placeholder="例如：20万台/年" class="w-full rounded border-stone-300 border p-2 text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-stone-700 mb-1">预算与策略偏好</label>
+                            <select id="consult-strategy" class="w-full rounded border-stone-300 border p-2 text-sm focus:border-sky-500 outline-none bg-white">
+                                <option value="cost">追求极致性价比 (Cost-Effective)</option>
+                                <option value="quality">追求高端表面质量 (High-End Quality)</option>
+                                <option value="speed">追求快速落地与交付 (Speed to Market)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="generateConsultation()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-lg shadow transition-colors mt-4 flex justify-center items-center gap-2">
+                        <span>生成落地建议</span>
+                    </button>
+
+                    <div id="consult-result" class="hidden mt-4 bg-white p-5 rounded-lg border border-stone-200 shadow-sm">
+                         <!-- Result injected here -->
+                    </div>
+                </div>
+
+                <!-- Loading Spinner (Hidden by default) -->
+                <div id="ai-loading" class="hidden py-8 text-center">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-stone-200 border-t-sky-600"></div>
+                    <p class="text-sm text-stone-500 mt-2">Gemini 正在思考中...</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Gemini API Integration ---
+        const apiKey = ""; // Runtime provided key
+        
+        // --- 1. AI UI Logic ---
+        function toggleAIModal() {
+            const modal = document.getElementById('aiModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function switchAITab(tab) {
+            // Update buttons
+            document.getElementById('ai-tab-insight').className = tab === 'insight' 
+                ? "flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors bg-white text-sky-700 shadow-sm"
+                : "flex-1 py-2 px-4 rounded-md text-sm font-medium text-stone-600 hover:text-stone-800 transition-colors";
+            
+            document.getElementById('ai-tab-consult').className = tab === 'consult' 
+                ? "flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors bg-white text-indigo-700 shadow-sm"
+                : "flex-1 py-2 px-4 rounded-md text-sm font-medium text-stone-600 hover:text-stone-800 transition-colors";
+
+            // Update Views
+            document.getElementById('ai-view-insight').classList.toggle('hidden', tab !== 'insight');
+            document.getElementById('ai-view-consult').classList.toggle('hidden', tab !== 'consult');
+        }
+
+        async function callGemini(prompt) {
+            const loadingEl = document.getElementById('ai-loading');
+            loadingEl.classList.remove('hidden');
+            
+            // Hide previous results while loading
+            document.getElementById('insight-result').classList.add('hidden');
+            document.getElementById('consult-result').classList.add('hidden');
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error.message);
+                }
+
+                return data.candidates[0].content.parts[0].text;
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                return `**API Error:** 抱歉，AI 服务暂时不可用。请检查网络或稍后重试。\n\n${error.message}`;
+            } finally {
+                loadingEl.classList.add('hidden');
+            }
+        }
+
+        // --- 2. Feature: Insight Generator ---
+        async function generateInsight() {
+            // Get text from visible section
+            const visibleSection = document.querySelector('.view-section:not(.hidden)');
+            let contextText = "";
+            let sectionName = "";
+
+            if (visibleSection) {
+                contextText = visibleSection.innerText.substring(0, 2000); // Limit context length
+                sectionName = visibleSection.querySelector('h2')?.innerText || "Current Section";
+            } else {
+                contextText = "Summary of the entire dashboard.";
+                sectionName = "Dashboard Overview";
+            }
+
+            const prompt = `
+                You are an expert automotive manufacturing consultant assisting a CTO. 
+                Based on the provided report content below, generate 3 strategic bullet points.
+                Focus on: Risks, Opportunities, and Critical Actions.
+                Output in Simplified Chinese (Markdown format).
+                
+                ---
+                Section: ${sectionName}
+                Content: ${contextText}
+                ---
+            `;
+
+            const result = await callGemini(prompt);
+            const resultEl = document.getElementById('insight-result');
+            resultEl.innerHTML = marked.parse(result);
+            resultEl.classList.remove('hidden');
+        }
+
+        // --- 3. Feature: Project Consultant ---
+        async function generateConsultation() {
+            const part = document.getElementById('consult-part').value || "通用外饰件";
+            const volume = document.getElementById('consult-volume').value || "未知产量";
+            const strategy = document.getElementById('consult-strategy').value;
+
+            let strategyContext = "";
+            if (strategy === 'cost') strategyContext = "Focus on Yizumi ReactPro + Domestic Material (Wanhua). Prioritize ROI.";
+            if (strategy === 'quality') strategyContext = "Focus on Engel Clearmelt + High-end Polyurea. Prioritize Surface Class-A.";
+            if (strategy === 'speed') strategyContext = "Focus on proven supply chain (KraussMaffei) for mass production readiness.";
+
+            const prompt = `
+                Act as a technical project manager for Paint-Free Technology integration.
+                User requirements:
+                - Part: ${part}
+                - Volume: ${volume}
+                - Strategy: ${strategyContext}
+
+                Based on the market research (Engel/KM/Yizumi/Wanhua), provide a recommended "Action Plan".
+                Include:
+                1. Recommended Equipment Vendor & Why
+                2. Recommended Material Strategy
+                3. Estimated Pilot Timeline
+                
+                Output in Simplified Chinese (Markdown format). Keep it professional and concise.
+            `;
+
+            const result = await callGemini(prompt);
+            const resultEl = document.getElementById('consult-result');
+            resultEl.innerHTML = marked.parse(result);
+            resultEl.classList.remove('hidden');
+        }
+
+        // --- 4. Navigation Logic (Existing) ---
+        function switchTab(tabId) {
+            // Hide all sections
+            const sections = ['benchmark', 'market', 'competitors', 'ecosystem', 'roadmap'];
+            sections.forEach(id => {
+                const el = document.getElementById(`view-${id}`);
+                if (el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('animate-fade-in'); // Reset animation
+                }
+                
+                const btn = document.getElementById(`btn-${id}`);
+                if (btn) btn.classList.remove('active');
+            });
+
+            // Show selected section
+            const selectedEl = document.getElementById(`view-${tabId}`);
+            if (selectedEl) {
+                selectedEl.classList.remove('hidden');
+                void selectedEl.offsetWidth; // Trigger reflow
+                selectedEl.classList.add('animate-fade-in');
+            }
+
+            const selectedBtn = document.getElementById(`btn-${tabId}`);
+            if (selectedBtn) selectedBtn.classList.add('active');
+            
+            // Clear AI insight when switching tabs to encourage fresh generation
+            document.getElementById('insight-result').innerHTML = "";
+            document.getElementById('insight-result').classList.add('hidden');
+        }
+
+        // --- 5. Helper Functions ---
+        function wrapLabel(str) {
+            const limit = 16;
+            if (str.length <= limit) return str;
+            const words = str.split('');
+            const lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                if (currentLine.length + 1 <= limit) {
+                    currentLine += words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- 6. Chart Initialization (Existing) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            Chart.defaults.font.family = "'Noto Sans SC', sans-serif";
+            Chart.defaults.color = '#57534E';
+
+            // Chart 1: Tesla Material Breakdown
+            const ctxTesla = document.getElementById('teslaMaterialChart').getContext('2d');
+            new Chart(ctxTesla, {
+                type: 'doughnut',
+                data: {
+                    labels: ['改性PC/ABS基材', 'PUR/PUA涂层', '增强纤维', '微量助剂'].map(wrapLabel),
+                    datasets: [{
+                        data: [75, 15, 8, 2],
+                        backgroundColor: ['#E7E5E4', '#0EA5E9', '#78716C', '#F59E0B'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right' } }
+                }
+            });
+
+            // Chart 2: Market Growth
+            const ctxMarket = document.getElementById('marketTrendChart').getContext('2d');
+            new Chart(ctxMarket, {
+                type: 'line',
+                data: {
+                    labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+                    datasets: [{
+                        label: '市场规模 (亿美元)',
+                        data: [52, 58, 65, 73, 82, 92, 105],
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { borderDash: [2, 4] } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 3: ROI Cost
+            const ctxRoi = document.getElementById('roiChart').getContext('2d');
+            new Chart(ctxRoi, {
+                type: 'bar',
+                data: {
+                    labels: ['传统喷涂工艺', '免喷涂一体化工艺'].map(wrapLabel),
+                    datasets: [
+                        { label: '原料成本', data: [30, 45], backgroundColor: '#E7E5E4' },
+                        { label: '能耗/人工', data: [40, 15], backgroundColor: '#F59E0B' },
+                        { label: '设备折旧', data: [30, 25], backgroundColor: '#78716C' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: { stacked: true, beginAtZero: true }
+                    }
+                }
+            });
+
+            // Chart 4: Competitor Radar
+            const ctxRadar = document.getElementById('competitorRadarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['设备成本 (低)', '技术成熟度', '生产节拍', '本地化服务', '表面质量'].map(wrapLabel),
+                    datasets: [
+                        {
+                            label: 'Engel Clearmelt',
+                            data: [4, 9, 7, 6, 10],
+                            borderColor: '#0EA5E9',
+                            backgroundColor: 'rgba(14, 165, 233, 0.2)'
+                        },
+                        {
+                            label: 'Yizumi ReactPro',
+                            data: [9, 7, 8, 10, 8],
+                            borderColor: '#10B981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#E7E5E4' },
+                            grid: { color: '#E7E5E4' },
+                            pointLabels: { font: { size: 11 } },
+                            min: 0,
+                            max: 10
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
